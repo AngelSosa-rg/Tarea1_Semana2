@@ -1,0 +1,104 @@
+﻿@model IEnumerable<Tarea1_Semana2.Models.ClienteModel>
+
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold text-primary">Lista de Clientes</h1>
+
+        <a asp-action="Create" class="btn btn-success">
+            Nuevo Cliente
+        </a>
+    </div>
+
+    <table class="table table-striped table-hover table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.NombreCompleto)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Cedula)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Telefono)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Email)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Direccion)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Ciudad)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </th>
+                <th class="text-center">
+                    Acciones
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombreCompleto)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Cedula)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Telefono)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Email)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Direccion)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Ciudad)
+                    </td>
+
+                    <td>
+                        @item.FechaRegistro.ToString("dd/MM/yyyy")
+                    </td>
+
+                    <td class="text-center">
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.ClienteId"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <a asp-action="Details"
+                           asp-route-id="@item.ClienteId"
+                           class="btn btn-info btn-sm text-white">
+                            Detalles
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.ClienteId"
+                           class="btn btn-danger btn-sm">
+                            Eliminar
+                        </a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
